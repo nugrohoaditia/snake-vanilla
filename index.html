@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake (Vanilla JS)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="title">
+            <div class="name">SNAKE</div>
+            <div class="hint">Arrow keys to move • P to pause • Space to start/restart</div>
+          </div>
+        </div>
+
+        <div class="stats" role="status" aria-live="polite">
+          <div class="stat">
+            <div class="label">Score</div>
+            <div class="value" id="scoreValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">High</div>
+            <div class="value" id="highScoreValue">0</div>
+          </div>
+          <button class="btn" id="pauseBtn" type="button" title="Pause/Resume (P)" aria-label="Pause or resume">
+            Pause
+          </button>
+          <button class="btn primary" id="restartBtn" type="button" title="Restart (Space)" aria-label="Restart">
+            Restart
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="canvasWrap">
+          <canvas id="gameCanvas" width="640" height="640" aria-label="Snake game canvas"></canvas>
+
+          <!-- Overlay UI (Start / Pause / Game Over) -->
+          <div class="overlay" id="overlay" aria-hidden="false">
+            <div class="panel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+              <div class="panelTitle" id="overlayTitle">Snake</div>
+              <div class="panelBody" id="overlayBody">
+                Press <kbd>Space</kbd> to start.
+              </div>
+              <div class="panelActions">
+                <button class="btn primary" id="overlayPrimaryBtn" type="button">Start</button>
+                <button class="btn" id="overlaySecondaryBtn" type="button">How to play</button>
+              </div>
+              <div class="panelFooter" id="overlayFooter">
+                Eat food, don’t hit walls or yourself.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile controls (optional; shown only on touch-ish layouts) -->
+        <div class="touchControls" id="touchControls" aria-hidden="true">
+          <button class="pad up" data-dir="up" aria-label="Up">▲</button>
+          <button class="pad left" data-dir="left" aria-label="Left">◀</button>
+          <button class="pad right" data-dir="right" aria-label="Right">▶</button>
+          <button class="pad down" data-dir="down" aria-label="Down">▼</button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span class="dot"></span>
+        <span>Vanilla JS • Canvas • Responsive • Local high score</span>
+      </footer>
+    </div>
+
+    <script src="./game.js" defer></script>
+  </body>
+</html>
